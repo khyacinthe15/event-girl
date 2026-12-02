@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-girl
+  labels:
+    app: event-girl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-girl
+  template:
+    metadata:
+      labels:
+        app: event-girl
+    spec:
+      containers:
+        - name: event-girl
+          image: benrango/event-girl:latest
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
