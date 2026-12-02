@@ -1,26 +1,44 @@
-# event-girl
+# Events Girl's · site vitrine
 
-Site vitrine d'Events Girl's, agence d'hôtesses événementielles à Bouaké (Côte d'Ivoire).
+Site de l'agence d'hôtesses Events Girl's (Bouaké), animé au défilement (GSAP + ScrollTrigger + Lenis).
+Même structure que le projet Devolution : Vite + TypeScript.
 
-- `index.html` : page unique autonome (CSS et JS en ligne, aucune dépendance)
-- `img/` : photos optimisées
-
-Ouvrir `index.html` dans un navigateur, ou déployer le dossier tel quel (Netlify, GitHub Pages).
-
-## Deux versions du site
-
-### 1. Version HTML simple (racine du dépôt)
-
-- Fichiers : `index.html` et `img/` à la racine.
-- Utilisation : ouvrir directement `index.html` dans un navigateur, aucune installation nécessaire.
-
-### 2. Version Vite + TypeScript (`event-girl-vite/`)
+## Démarrer
 
 ```bash
-cd event-girl-vite
-npm install
-npm run dev     # serveur de développement sur http://localhost:3030
-npm run build   # génère le site de production dans dist/
+npm install      # une seule fois
+npm run dev      # http://localhost:3030
 ```
 
-Déploiement Netlify : définir le *base directory* sur `event-girl-vite`. Le fichier `event-girl-vite/netlify.toml` gère la commande de build et le dossier de publication.
+> Ne pas ouvrir `index.html` en double-cliquant : la page a besoin du serveur Vite (`npm run dev`).
+
+## Construire et déployer
+
+```bash
+npm run build    # génère dist/
+npm run preview  # vérifie dist/ sur http://localhost:3030
+```
+
+Netlify : relier le dépôt (ou glisser-déposer le dossier `dist/`). Le site se construit depuis la racine
+du dépôt, aucun *base directory* à définir. `netlify.toml` indique déjà la commande (`npm run build`)
+et le dossier à publier (`dist`).
+
+## Où modifier quoi
+
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Structure de la page et textes fixes |
+| `src/content.ts` | Prestations, tarifs, options, FAQ, galerie, contacts |
+| `src/main.ts` | Animations et interactions |
+| `src/devis.ts` | Formulaire de devis (estimation, WhatsApp, e-mail) |
+| `src/styles.css` | Charte : couleurs, typographies, mise en page |
+| `public/img/` | Photos |
+
+Règle : aucun chiffre, avis ou client inventé. Tout le contenu vient de la cliente ou du site d'origine.
+
+`_modele-devolution/` contient le site Devolution qui a servi de modèle (non publié).
+
+## Ancienne version HTML
+
+L'ancienne version HTML simple du site est conservée dans `legacy-html/`. Elle ne fait pas partie du build Vite :
+ouvrir directement `legacy-html/index.html` dans un navigateur, aucune installation nécessaire.
